@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./image/Ativo 1@4x.png">
+    <title>Doceliz – Doceria Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --rosa: #F2A7C3;
+        --rosa-escuro: #D4678A;
+        --rosa-claro: #FDE8F1;
+        --creme: #FFF8F2;
+        --caramelo: #C97B4B;
+        --caramelo-claro: #F5E0CC;
+        --marrom: #5C3320;
+        --texto: #2E1A0E;
+        --texto-muted: #7A5C50;
+        --branco: #FFFFFF;
+        --sombra: 0 4px 24px rgba(44,20,10,0.10);
+        --sombra-forte: 0 8px 40px rgba(44,20,10,0.18);
+        --radius: 18px;
+        --radius-sm: 10px;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--creme);
+        color: var(--texto);
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed; top: 0; width: 100%; z-index: 100;
+        background: rgba(255,248,242,0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(242,167,195,0.25);
+        padding: 0 2rem;
+        display: flex; align-items: center; justify-content: space-between;
+        height: 72px;
+      }
+      .nav-logo {
+        display: flex; align-items: center;
+        text-decoration: none;
+      }
+      .nav-logo img { height: 52px; width: auto; }
+      .nav-links { display: flex; gap: 0.5rem; align-items: center; }
+      .nav-links a {
+        font-size: 0.9rem; font-weight: 500; color: var(--texto-muted);
+        text-decoration: none; padding: 0.4rem 1rem;
+        border-radius: 20px; transition: all 0.2s;
+      }
+      .nav-links a:hover, .nav-links a.active { 
+        background: var(--rosa-claro); color: var(--rosa-escuro); 
+      }
+      .btn-pedido {
+        background: linear-gradient(135deg, var(--rosa-escuro), var(--caramelo));
+        color: white !important;
+        padding: 0.5rem 1.4rem !important;
+        border-radius: 24px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 2px 12px rgba(212,103,138,0.35);
+      }
+      .btn-pedido:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 18px rgba(212,103,138,0.45) !important; }
+
+      /* PÁGINAS */
+      .page { display: none; padding-top: 72px; }
+      .page.active { display: block; }
+
+      /* ===== HOME ===== */
+      .hero {
+        min-height: 100vh;
+        background: linear-gradient(160deg, #FDE8F1 0%, #FFF8F2 50%, #F5E0CC 100%);
+        display: flex; align-items: center; justify-content: center;
+        position: relative; overflow: hidden;
+        padding: 4rem 2rem 2rem;
+      }
+      .hero::before {
+        content: '';
+        position: absolute; inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F2A7C3' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+      .hero-content { text-align: center; max-width: 720px; position: relative; z-index: 1; }
+      .hero-badge {
+        display: inline-block;
+        background: var(--rosa-claro); color: var(--rosa-escuro);
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+        text-transform: uppercase; padding: 0.35rem 1.2rem;
+        border-radius: 20px; margin-bottom: 1.5rem;
+        border: 1px solid rgba(212,103,138,0.2);
+      }
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.8rem, 7vw, 5rem);
+        font-weight: 700; line-height: 1.1;
+        color: var(--marrom); margin-bottom: 1.2rem;
+      }
+      .hero h1 em { color: var(--rosa-escuro); font-style: italic; }
+      .hero p {
+        font-size: 1.15rem; color: var(--texto-muted);
+        line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px; margin-left: auto; margin-right: auto;
+      }
+      .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--rosa-escuro), var(--caramelo));
+        color: white; border: none; cursor: pointer;
+        font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+        padding: 0.85rem 2.2rem; border-radius: 50px;
+        box-shadow: 0 4px 20px rgba(212,103,138,0.4);
+        transition: all 0.25s; text-decoration: none; display: inline-block;
+      }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(212,103,138,0.5); }
+      .btn-outline {
+        background: transparent; border: 2px solid var(--rosa);
+        color: var(--rosa-escuro); cursor: pointer;
+        font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+        padding: 0.85rem 2.2rem; border-radius: 50px;
+        transition: all 0.25s; text-decoration: none; display: inline-block;
+      }
+      .btn-outline:hover { background: var(--rosa-claro); }
+
+      .hero-floats {
+        position: absolute; width: 100%; height: 100%;
+        top: 0; left: 0; pointer-events: none;
+      }
+      .float-item {
+        position: absolute; font-size: 2.5rem;
+        animation: float 6s ease-in-out infinite;
+        opacity: 0.6;
+      }
+      .float-item:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+      .float-item:nth-child(2) { top: 20%; right: 10%; animation-delay: 1.5s; font-size: 2rem; }
+      .float-item:nth-child(3) { bottom: 25%; left: 5%; animation-delay: 3s; font-size: 1.8rem; }
+      .float-item:nth-child(4) { bottom: 20%; right: 8%; animation-delay: 4.5s; }
+      @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-18px) rotate(5deg); }
+      }
+
+      /* DIFERENCIAIS */
+      .diferenciais {
+        background: var(--branco);
+        padding: 5rem 2rem;
+      }
+      .section-label {
+        text-align: center; font-size: 0.8rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--rosa-escuro);
+        margin-bottom: 0.7rem;
+      }
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 700; color: var(--marrom);
+        text-align: center; margin-bottom: 3.5rem;
+        line-height: 1.2;
+      }
+      .section-title em { color: var(--rosa-escuro); font-style: italic; }
+      .diff-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem; max-width: 960px; margin: 0 auto;
+      }
+      .diff-card {
+        background: var(--creme); border-radius: var(--radius);
+        padding: 2rem 1.5rem; text-align: center;
+        border: 1px solid rgba(242,167,195,0.2);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .diff-card:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+      .diff-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+      .diff-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem; font-weight: 600;
+        color: var(--marrom); margin-bottom: 0.5rem;
+      }
+      .diff-card p { font-size: 0.9rem; color: var(--texto-muted); line-height: 1.7; }
+
+      /* DEPOIMENTOS */
+      .depoimentos {
+        background: linear-gradient(135deg, var(--rosa-claro), var(--caramelo-claro));
+        padding: 5rem 2rem;
+      }
+      .dep-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem; max-width: 960px; margin: 0 auto;
+      }
+      .dep-card {
+        background: white; border-radius: var(--radius);
+        padding: 1.8rem; box-shadow: var(--sombra);
+      }
+      .dep-stars { color: var(--caramelo); font-size: 1.1rem; margin-bottom: 1rem; }
+      .dep-texto { font-size: 0.95rem; color: var(--texto-muted); line-height: 1.8; margin-bottom: 1.2rem; font-style: italic; }
+      .dep-autor { font-weight: 600; color: var(--marrom); font-size: 0.9rem; }
+
+      /* FOOTER HOME */
+      .home-footer {
+        background: var(--marrom);
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+      .home-footer .logo-footer {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem; font-weight: 700; color: var(--rosa);
+        margin-bottom: 0.8rem;
+      }
+      .home-footer p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.8; }
+      .home-footer .sociais {
+        display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;
+      }
+      .home-footer .social-btn {
+        background: rgba(255,255,255,0.1);
+        color: white; border: 1px solid rgba(255,255,255,0.2);
+        padding: 0.5rem 1.2rem; border-radius: 20px;
+        font-size: 0.85rem; cursor: pointer; transition: background 0.2s;
+        text-decoration: none;
+      }
+      .home-footer .social-btn:hover { background: rgba(255,255,255,0.2); }
+
+      /* ===== CARDÁPIO ===== */
+      .cardapio-layout {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 0;
+        min-height: calc(100vh - 68px);
+      }
+      .cardapio-main {
+        padding: 2.5rem 2rem;
+        border-right: 1px solid rgba(242,167,195,0.25);
+        overflow-y: auto;
+      }
+      .cardapio-sidebar {
+        position: sticky; top: 72px; height: calc(100vh - 72px);
+        overflow-y: auto; padding: 2rem 1.5rem;
+        background: white;
+      }
+
+      .cardapio-header { margin-bottom: 2rem; }
+      .cardapio-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem; color: var(--marrom); margin-bottom: 0.3rem;
+      }
+      .cardapio-header p { color: var(--texto-muted); font-size: 0.95rem; }
+
+      .filtros {
+        display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+      }
+      .filtro-btn {
+        background: var(--creme); border: 1px solid rgba(242,167,195,0.4);
+        color: var(--texto-muted); cursor: pointer;
+        font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+        padding: 0.45rem 1.1rem; border-radius: 20px; transition: all 0.2s;
+      }
+      .filtro-btn.active, .filtro-btn:hover {
+        background: var(--rosa-claro); color: var(--rosa-escuro);
+        border-color: var(--rosa);
+      }
+
+      .categoria-titulo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem; color: var(--marrom);
+        margin: 2rem 0 1rem; padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--rosa-claro);
+      }
+      .produtos-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+      .produto-card {
+        background: white; border-radius: var(--radius);
+        border: 1px solid rgba(242,167,195,0.2);
+        overflow: hidden; transition: all 0.2s; cursor: pointer;
+      }
+      .produto-card:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+      .produto-img {
+        width: 100%; height: 130px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 3.5rem; background: var(--creme);
+      }
+      .produto-info { padding: 0.9rem; }
+      .produto-nome { font-weight: 600; color: var(--marrom); font-size: 0.95rem; margin-bottom: 0.3rem; }
+      .produto-desc { font-size: 0.8rem; color: var(--texto-muted); line-height: 1.5; margin-bottom: 0.7rem; }
+      .produto-footer { display: flex; align-items: center; justify-content: space-between; }
+      .produto-preco { font-weight: 700; color: var(--caramelo); font-size: 1rem; }
+      .add-btn {
+        background: var(--rosa-escuro); color: white; border: none;
+        width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+        font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s; line-height: 1;
+      }
+      .add-btn:hover { background: var(--caramelo); transform: scale(1.1); }
+
+      /* SIDEBAR PEDIDO */
+      .sidebar-titulo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem; color: var(--marrom); margin-bottom: 0.2rem;
+      }
+      .sidebar-sub { font-size: 0.85rem; color: var(--texto-muted); margin-bottom: 1.5rem; }
+
+      .carrinho-vazio {
+        text-align: center; padding: 2rem 1rem; color: var(--texto-muted);
+      }
+      .carrinho-vazio .icon { font-size: 3rem; margin-bottom: 0.8rem; opacity: 0.5; }
+      .carrinho-vazio p { font-size: 0.9rem; line-height: 1.6; }
+
+      .item-carrinho {
+        display: flex; align-items: center; gap: 0.7rem;
+        padding: 0.8rem 0; border-bottom: 1px solid var(--rosa-claro);
+      }
+      .item-emoji { font-size: 1.6rem; }
+      .item-info { flex: 1; }
+      .item-nome { font-size: 0.88rem; font-weight: 600; color: var(--marrom); }
+      .item-preco { font-size: 0.82rem; color: var(--caramelo); font-weight: 500; }
+      .item-qtd {
+        display: flex; align-items: center; gap: 0.3rem;
+      }
+      .qtd-btn {
+        width: 24px; height: 24px; border-radius: 50%;
+        border: 1px solid var(--rosa); background: transparent;
+        color: var(--rosa-escuro); cursor: pointer; font-size: 1rem;
+        display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+      }
+      .qtd-btn:hover { background: var(--rosa-claro); }
+      .qtd-num { font-size: 0.9rem; font-weight: 600; min-width: 16px; text-align: center; }
+
+      .divider { height: 1px; background: var(--rosa-claro); margin: 1.2rem 0; }
+      .total-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+      .total-label { font-size: 0.9rem; color: var(--texto-muted); }
+      .total-valor { font-size: 0.9rem; font-weight: 600; color: var(--marrom); }
+      .total-final-label { font-size: 1rem; font-weight: 700; color: var(--marrom); }
+      .total-final-valor { font-size: 1.1rem; font-weight: 700; color: var(--caramelo); }
+
+      .form-group { margin-bottom: 0.9rem; }
+      .form-group label {
+        display: block; font-size: 0.8rem; font-weight: 600;
+        color: var(--texto-muted); text-transform: uppercase; letter-spacing: 0.06em;
+        margin-bottom: 0.35rem;
+      }
+      .form-group input, .form-group select, .form-group textarea {
+        width: 100%; padding: 0.65rem 0.9rem;
+        border: 1px solid rgba(242,167,195,0.5);
+        border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem; color: var(--texto);
+        background: var(--creme); transition: border-color 0.2s;
+        outline: none;
+      }
+      .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+        border-color: var(--rosa); background: white;
+      }
+      .form-group textarea { resize: vertical; min-height: 60px; }
+      .pagamento-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .pag-opt {
+        padding: 0.5rem; border: 1.5px solid rgba(242,167,195,0.4);
+        border-radius: var(--radius-sm); text-align: center;
+        cursor: pointer; font-size: 0.82rem; color: var(--texto-muted);
+        transition: all 0.2s; background: transparent;
+      }
+      .pag-opt.selected {
+        border-color: var(--rosa-escuro); background: var(--rosa-claro);
+        color: var(--rosa-escuro); font-weight: 600;
+      }
+
+      .btn-finalizar {
+        width: 100%; background: linear-gradient(135deg, #25D366, #128C7E);
+        color: white; border: none; cursor: pointer;
+        font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+        padding: 0.9rem; border-radius: 50px; margin-top: 1rem;
+        box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+        transition: all 0.25s;
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      }
+      .btn-finalizar:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      .btn-finalizar:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+      .wpp-icon { font-size: 1.1rem; }
+
+      /* ===== ADMIN ===== */
+      .admin-page { background: #F8F4F0; min-height: 100vh; }
+      .admin-login {
+        display: flex; align-items: center; justify-content: center;
+        min-height: calc(100vh - 68px); padding: 2rem;
+      }
+      .login-card {
+        background: white; border-radius: var(--radius);
+        padding: 2.5rem; max-width: 380px; width: 100%;
+        box-shadow: var(--sombra-forte);
+        text-align: center;
+      }
+      .login-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem; color: var(--rosa-escuro); margin-bottom: 0.4rem;
+      }
+      .login-logo em { color: var(--caramelo); }
+      .login-card h3 { color: var(--texto-muted); font-weight: 400; font-size: 0.95rem; margin-bottom: 2rem; }
+      .login-card .form-group { text-align: left; margin-bottom: 1rem; }
+      .btn-login {
+        width: 100%; background: linear-gradient(135deg, var(--rosa-escuro), var(--caramelo));
+        color: white; border: none; cursor: pointer;
+        font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+        padding: 0.85rem; border-radius: 50px; margin-top: 0.5rem;
+        box-shadow: 0 4px 16px rgba(212,103,138,0.35); transition: all 0.25s;
+      }
+      .btn-login:hover { opacity: 0.9; }
+      .login-hint { font-size: 0.78rem; color: var(--texto-muted); margin-top: 1rem; }
+
+      .admin-dashboard { display: none; }
+      .admin-header {
+        background: white; border-bottom: 1px solid rgba(242,167,195,0.25);
+        padding: 1.2rem 2rem;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .admin-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem; color: var(--marrom);
+      }
+      .admin-header .right { display: flex; gap: 1rem; align-items: center; }
+      .admin-tabs {
+        display: flex; gap: 0; background: var(--creme);
+        border-radius: 30px; padding: 4px; margin: 0 2rem;
+        border: 1px solid rgba(242,167,195,0.3);
+        width: fit-content;
+      }
+      .admin-tab {
+        padding: 0.5rem 1.4rem; border-radius: 26px; cursor: pointer;
+        font-size: 0.88rem; font-weight: 500; color: var(--texto-muted);
+        background: transparent; border: none; transition: all 0.2s;
+        font-family: 'DM Sans', sans-serif;
+      }
+      .admin-tab.active {
+        background: white; color: var(--marrom);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+      .admin-content { padding: 2rem; }
+
+      /* MÉTRICAS ADMIN */
+      .metricas-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.2rem; margin-bottom: 2rem;
+      }
+      .metrica-card {
+        background: white; border-radius: var(--radius);
+        padding: 1.4rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      }
+      .metrica-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto-muted); margin-bottom: 0.5rem; }
+      .metrica-valor { font-size: 1.8rem; font-weight: 700; color: var(--marrom); }
+      .metrica-valor.verde { color: #2E7D4F; }
+      .metrica-detalhe { font-size: 0.8rem; color: var(--texto-muted); margin-top: 0.3rem; }
+      .badge-up { background: #E8F5EE; color: #2E7D4F; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+
+      /* TABELA */
+      .tabela-container {
+        background: white; border-radius: var(--radius);
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden;
+        margin-bottom: 1.5rem;
+      }
+      .tabela-header {
+        padding: 1.2rem 1.5rem;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--rosa-claro);
+      }
+      .tabela-header h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--marrom); }
+      .filtros-admin { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; }
+      .filtros-admin input, .filtros-admin select {
+        padding: 0.45rem 0.8rem; border: 1px solid rgba(242,167,195,0.5);
+        border-radius: 8px; font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+        outline: none; background: var(--creme); color: var(--texto);
+      }
+      table { width: 100%; border-collapse: collapse; }
+      th { padding: 0.75rem 1rem; text-align: left; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-muted); background: var(--creme); }
+      td { padding: 0.85rem 1rem; font-size: 0.88rem; color: var(--texto); border-top: 1px solid var(--rosa-claro); }
+      tr:hover td { background: #FFFBFD; }
+      .status-badge {
+        display: inline-block; padding: 3px 10px; border-radius: 12px;
+        font-size: 0.75rem; font-weight: 600;
+      }
+      .status-novo { background: #EEF2FF; color: #4F46E5; }
+      .status-confirmado { background: #E8F5EE; color: #2E7D4F; }
+      .status-entregue { background: #F0F9F0; color: #1B5E20; }
+      .status-cancelado { background: #FEF2F2; color: #991B1B; }
+
+      /* GRÁFICO FINANCEIRO */
+      .grafico-container {
+        background: white; border-radius: var(--radius);
+        padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        margin-bottom: 1.5rem;
+      }
+      .grafico-titulo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--marrom); margin-bottom: 1.5rem; }
+      .barras { display: flex; align-items: flex-end; gap: 0.8rem; height: 180px; padding: 0 0.5rem; }
+      .barra-grupo { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 0.4rem; }
+      .barra {
+        width: 100%; border-radius: 6px 6px 0 0;
+        background: linear-gradient(180deg, var(--rosa), var(--rosa-escuro));
+        transition: opacity 0.2s; cursor: pointer;
+        position: relative; min-height: 4px;
+      }
+      .barra:hover { opacity: 0.8; }
+      .barra-mes { font-size: 0.72rem; color: var(--texto-muted); font-weight: 500; }
+      .barra-val { font-size: 0.7rem; color: var(--texto-muted); font-weight: 500; }
+
+      /* MODAL PEDIDO */
+      .modal-overlay {
+        display: none; position: fixed; inset: 0;
+        background: rgba(0,0,0,0.4); z-index: 1000;
+        align-items: center; justify-content: center; padding: 1rem;
+      }
+      .modal-overlay.open { display: flex; }
+      .modal {
+        background: white; border-radius: var(--radius);
+        max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto;
+        padding: 2rem; box-shadow: var(--sombra-forte);
+      }
+      .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+      .modal-titulo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--marrom); }
+      .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--texto-muted); line-height: 1; }
+      .modal-row { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--rosa-claro); }
+      .modal-row-label { font-size: 0.85rem; color: var(--texto-muted); }
+      .modal-row-val { font-size: 0.85rem; font-weight: 600; color: var(--marrom); max-width: 60%; text-align: right; }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .cardapio-layout { grid-template-columns: 1fr; }
+        .cardapio-sidebar { position: static; height: auto; border-top: 1px solid var(--rosa-claro); }
+        .admin-tabs { display: none; }
+      }
+
+      .btn-ver-pedido {
+        background: transparent; border: 1px solid var(--rosa);
+        color: var(--rosa-escuro); cursor: pointer; padding: 3px 12px;
+        border-radius: 12px; font-size: 0.8rem; font-family: 'DM Sans', sans-serif;
+        font-weight: 500; transition: all 0.15s;
+      }
+      .btn-ver-pedido:hover { background: var(--rosa-claro); }
+      .btn-logout {
+        background: transparent; border: 1px solid rgba(242,167,195,0.5);
+        color: var(--texto-muted); cursor: pointer; padding: 0.4rem 1rem;
+        border-radius: 20px; font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-logout:hover { background: var(--rosa-claro); color: var(--rosa-escuro); }
+
+      /* TABS ADMIN CONTEÚDO */
+      .admin-tab-content { display: none; }
+      .admin-tab-content.active { display: block; }
+    </style>
+  </head>
+  
+  <body>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <img src="./image/Ativo 2@4x.png" alt="Doce Liz – Doceria Gourmet">
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active" onclick="showPage('home', this)">Início</a>
+        <a href="#" onclick="showPage('cardapio', this)">Cardápio</a>
+        <a href="#" onclick="showPage('admin', this)">Admin</a>
+        <a href="#" class="btn-pedido" onclick="showPage('cardapio', this)">Fazer Pedido</a>
+      </div>
+    </nav>
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="page active">
+      <section class="hero">
+        <div class="hero-floats">
+          <div class="float-item">🍰</div>
+          <div class="float-item">🧁</div>
+          <div class="float-item">🍫</div>
+          <div class="float-item">🍬</div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">✨ Artesanal com amor desde 2018</div>
+          <h1>Cada mordida é<br><em>pura felicidade</em></h1>
+          <p>Na Doceliz, cada brigadeiro é feito com ingredientes selecionados e muito carinho. Tradicionais ou especiais, criamos momentos doces inesquecíveis para o seu evento.</p>
+          <div class="hero-btns">
+            <a href="#" class="btn-primary" onclick="showPage('cardapio')">Ver Cardápio</a>
+            <a href="https://wa.me/5562999999999" target="_blank" class="btn-outline">💬 Fale Conosco</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="diferenciais">
+        <p class="section-label">Por que nos escolher</p>
+        <h2 class="section-title">Feito com <em>dedicação</em> e arte</h2>
+        <div class="diff-grid">
+          <div class="diff-card">
+            <div class="diff-icon">🌿</div>
+            <h3>Ingredientes naturais</h3>
+            <p>Usamos apenas ingredientes selecionados, sem conservantes artificiais. Frescor em cada mordida.</p>
+          </div>
+          <div class="diff-card">
+            <div class="diff-icon">🎨</div>
+            <h3>Decoração exclusiva</h3>
+            <p>Cada docinho é uma obra de arte única. Personalizamos apliques e carimbinhos para o seu evento especial.</p>
+          </div>
+          <div class="diff-card">
+            <div class="diff-icon">🚀</div>
+            <h3>Entrega na hora certa</h3>
+            <p>Comprometimento total com o horário de entrega. Seu evento não pode esperar.</p>
+          </div>
+          <div class="diff-card">
+            <div class="diff-icon">💝</div>
+            <h3>Feito com amor</h3>
+            <p>Cada receita carrega a história e o carinho de quem ama o que faz. Sentimos a diferença.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="depoimentos">
+        <p class="section-label">Clientes felizes</p>
+        <h2 class="section-title">O que dizem sobre <em>nós</em></h2>
+        <div class="dep-grid">
+          <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-texto">"Os brigadeiros da Doceliz são os melhores que já provei! Pedi para o aniversário da minha filha e todo mundo amou. Já virou tradição na nossa família."</p>
+            <div class="dep-autor">— Mariana Costa</div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-texto">"O bolo de casamento ficou perfeito! A decoração superou todas as expectativas e o sabor então... todos os convidados ficaram querendo o contato da doceria."</p>
+            <div class="dep-autor">— Rafael e Ana Lima</div>
+          </div>
+          <div class="dep-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-texto">"Atendimento incrível, entrega no horário e qualidade impecável. Os trufas de Nutella são viciantes! Já fiz mais de 10 pedidos e sempre satisfeita."</p>
+            <div class="dep-autor">— Fernanda Oliveira</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="home-footer">
+        <img src="./image/Ativo 5@4x.png" alt="Doce Liz" style="height: 80px; width: auto; margin-bottom: 0.8rem;">
+        <p>Brasília – DF | Seg a Sáb: 8h às 20h<br>📱 (61) 99999-9999 | 📧 contato@doceliz.com.br</p>
+        <div class="sociais">
+          <a href="#" class="social-btn">📸 Instagram</a>
+          <a href="#" class="social-btn">💬 WhatsApp</a>
+          <a href="#" class="social-btn">📘 Facebook</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===== CARDÁPIO PAGE ===== -->
+    <div id="page-cardapio" class="page">
+      <div class="cardapio-layout">
+        <div class="cardapio-main">
+          <div class="cardapio-header">
+            <h2>🍬 Nosso Cardápio</h2>
+            <p>Selecione os sabores e monte seu pedido</p>
+            <div style="margin-top:1rem; background:var(--rosa-claro); border-radius:var(--radius-sm); padding:0.9rem 1.1rem; border-left:3px solid var(--rosa-escuro);">
+              <p style="font-size:0.82rem; color:var(--rosa-escuro); font-weight:600; margin-bottom:0.4rem;">📋 Informações importantes</p>
+              <p style="font-size:0.8rem; color:var(--texto-muted); line-height:1.7;">
+                • Pedido mínimo de <strong>25 unidades por sabor</strong><br>
+                • Brigadeiros de 15g fora confeito<br>
+                • Entregues em caixetas e forminhas tradicionais brancas<br>
+                • Pedido agendado após pagamento de <strong>50% do valor total</strong><br>
+                • Consultar disponibilidade para apliques e carimbinhos<br>
+                • Pagamentos via cartão de crédito: consultar taxas
+              </p>
+            </div>
+          </div>
+          <div class="filtros">
+            <button class="filtro-btn active" onclick="filtrarCategoria('todos', this)">Todos</button>
+            <button class="filtro-btn" onclick="filtrarCategoria('tradicionais', this)">🍫 Brigadeiros Tradicionais</button>
+            <button class="filtro-btn" onclick="filtrarCategoria('especiais', this)">✨ Brigadeiros Especiais</button>
+          </div>
+          <div id="produtos-container"></div>
+        </div>
+
+        <div class="cardapio-sidebar">
+          <div class="sidebar-titulo">🛒 Seu Pedido</div>
+          <p class="sidebar-sub">Revise e finalize abaixo</p>
+          <div id="carrinho-items">
+            <div class="carrinho-vazio">
+              <div class="icon">🧺</div>
+              <p>Seu carrinho está vazio.<br>Adicione itens do cardápio!</p>
+            </div>
+          </div>
+          <div id="carrinho-resumo" style="display:none;">
+            <div class="divider"></div>
+            <div class="total-row"><span class="total-label">Subtotal</span><span class="total-valor" id="subtotal-val">R$ 0,00</span></div>
+            <div class="total-row" style="font-size:0.78rem; color:var(--texto-muted);"><span>Taxa de entrega combinada via WhatsApp</span></div>
+            <div class="total-row"><span class="total-final-label">Total produtos</span><span class="total-final-valor" id="total-val">R$ 0,00</span></div>
+            <div class="divider"></div>
+            <div class="form-group">
+              <label>Seu nome</label>
+              <input type="text" id="cliente-nome" placeholder="Ex: Maria Silva">
+            </div>
+            <div class="form-group">
+              <label>Endereço de entrega</label>
+              <input type="text" id="cliente-endereco" placeholder="Rua, número, bairro">
+            </div>
+            <div class="form-group">
+              <label>Data e hora de entrega</label>
+              <input type="datetime-local" id="cliente-data">
+            </div>
+            <div class="form-group">
+              <label>Observações</label>
+              <textarea id="cliente-obs" placeholder="Alergias, preferências..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Forma de pagamento</label>
+              <div class="pagamento-opts">
+                <button class="pag-opt" onclick="selecionarPagamento(this,'PIX')">💠 PIX</button>
+                <button class="pag-opt" onclick="selecionarPagamento(this,'Cartão')">💳 Cartão</button>
+                <button class="pag-opt" onclick="selecionarPagamento(this,'Dinheiro')">💵 Dinheiro</button>
+                <button class="pag-opt" onclick="selecionarPagamento(this,'Débito')">🏦 Débito</button>
+              </div>
+            </div>
+            <button class="btn-finalizar" onclick="finalizarPedido()" id="btn-finalizar">
+              <span class="wpp-icon">💬</span> Enviar pelo WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ADMIN PAGE ===== -->
+    <div id="page-admin" class="page admin-page">
+      <div id="admin-login-section" class="admin-login">
+        <div class="login-card">
+          <div class="login-logo">Doce<em>liz</em></div>
+          <h3>Área Administrativa</h3>
+          <div class="form-group">
+            <label>Usuário</label>
+            <input type="text" id="login-user" placeholder="admin">
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="login-pass" placeholder="••••••••">
+          </div>
+          <button class="btn-login" onclick="fazerLogin()">Entrar</button>
+          <p class="login-hint">Acesso restrito à proprietária · Usuário: admin · Senha: doceliz123</p>
+        </div>
+      </div>
+
+      <div id="admin-dashboard" class="admin-dashboard">
+        <div class="admin-header">
+          <h2>📊 Painel Doceliz</h2>
+          <div class="right">
+            <span style="font-size:0.85rem; color:var(--texto-muted)">Olá, <strong>Proprietária</strong> 👋</span>
+            <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+          </div>
+        </div>
+        <div style="padding: 1rem 2rem 0;">
+          <div class="admin-tabs">
+            <button class="admin-tab active" onclick="trocarAba('pedidos', this)">📋 Pedidos</button>
+            <button class="admin-tab" onclick="trocarAba('financeiro', this)">💰 Financeiro</button>
+          </div>
+        </div>
+        <div class="admin-content">
+
+          <!-- ABA PEDIDOS -->
+          <div id="aba-pedidos" class="admin-tab-content active">
+            <div class="metricas-grid">
+              <div class="metrica-card">
+                <div class="metrica-label">Pedidos hoje</div>
+                <div class="metrica-valor" id="met-hoje">0</div>
+                <div class="metrica-detalhe">atualizando...</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Pedidos pendentes</div>
+                <div class="metrica-valor" id="met-pendentes">0</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Total pedidos</div>
+                <div class="metrica-valor" id="met-total">0</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Receita total</div>
+                <div class="metrica-valor verde" id="met-receita">R$ 0</div>
+              </div>
+            </div>
+
+            <div class="tabela-container">
+              <div class="tabela-header">
+                <h3>Lista de Pedidos</h3>
+                <div class="filtros-admin">
+                  <input type="date" id="filtro-data-ini" onchange="renderizarTabela()">
+                  <input type="date" id="filtro-data-fim" onchange="renderizarTabela()">
+                  <select id="filtro-status" onchange="renderizarTabela()">
+                    <option value="">Todos os status</option>
+                    <option value="novo">Novo</option>
+                    <option value="confirmado">Confirmado</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                  </select>
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Cliente</th>
+                    <th>Data Entrega</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                  </tr>
+                </thead>
+                <tbody id="tabela-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ABA FINANCEIRO -->
+          <div id="aba-financeiro" class="admin-tab-content">
+            <div class="metricas-grid">
+              <div class="metrica-card">
+                <div class="metrica-label">Receita este mês</div>
+                <div class="metrica-valor verde" id="fin-mes">R$ 0</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Ticket médio</div>
+                <div class="metrica-valor" id="fin-ticket">R$ 0</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Pedidos entregues</div>
+                <div class="metrica-valor" id="fin-entregues">0</div>
+              </div>
+              <div class="metrica-card">
+                <div class="metrica-label">Cancelamentos</div>
+                <div class="metrica-valor" id="fin-cancelamentos">0</div>
+              </div>
+            </div>
+
+            <div class="grafico-container">
+              <div class="grafico-titulo">💰 Receita por mês (2025)</div>
+              <div class="barras" id="grafico-barras"></div>
+            </div>
+
+            <div class="tabela-container">
+              <div class="tabela-header">
+                <h3>Detalhamento Financeiro</h3>
+                <div class="filtros-admin">
+                  <select id="fin-filtro-mes" onchange="renderizarFinanceiro()">
+                    <option value="">Todos os meses</option>
+                    <option value="0">Janeiro</option><option value="1">Fevereiro</option>
+                    <option value="2">Março</option><option value="3">Abril</option>
+                    <option value="4">Maio</option><option value="5">Junho</option>
+                    <option value="6">Julho</option><option value="7">Agosto</option>
+                    <option value="8">Setembro</option><option value="9">Outubro</option>
+                    <option value="10">Novembro</option><option value="11">Dezembro</option>
+                  </select>
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th>Cliente</th><th>Itens</th><th>Data Pedido</th><th>Pagamento</th><th>Valor</th>
+                  </tr>
+                </thead>
+                <tbody id="fin-tabela-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DETALHE PEDIDO -->
+    <div class="modal-overlay" id="modal-pedido">
+      <div class="modal">
+        <div class="modal-header">
+          <span class="modal-titulo">Detalhes do Pedido</span>
+          <button class="modal-close" onclick="fecharModal()">×</button>
+        </div>
+        <div id="modal-conteudo"></div>
+        <div style="margin-top:1.5rem; display:flex; gap:0.7rem; flex-wrap:wrap;" id="modal-acoes"></div>
+      </div>
+    </div>
+
+    <script>
+    // ===== DADOS =====
+    const PRODUTOS = [
+      // Brigadeiros Tradicionais – R$ 1,70/un
+      { id:1,  nome:'Brigadeiro Chocolate Tradicional', cat:'tradicionais', emoji:'🍫', preco:1.70, desc:'Leite condensado integral, creme de leite, chocolate em pó e confeito granulado tradicional' },
+      { id:2,  nome:'Brigadeiro Paçoca',               cat:'tradicionais', emoji:'🥜', preco:1.70, desc:'Leite condensado integral, creme de leite, paçoca de amendoim e confeito farofa de amendoim' },
+      { id:3,  nome:'Brigadeiro Leite Ninho',           cat:'tradicionais', emoji:'🤍', preco:1.70, desc:'Leite condensado integral, creme de leite, Leite Ninho integral em pó na massa e como confeito' },
+      { id:4,  nome:'Beijinho de Coco',                 cat:'tradicionais', emoji:'🥥', preco:1.70, desc:'Leite condensado, creme de leite, Leite Ninho integral e coco ralado na massa e como confeito' },
+      // Brigadeiros Especiais – R$ 2,20/un
+      { id:5,  nome:'Brigadeiro Gourmet Chocolate',     cat:'especiais',    emoji:'🍫', preco:2.20, desc:'Leite condensado integral, creme de leite, chocolate em pó e confeito granulé Melken ao leite' },
+      { id:6,  nome:'Brigadeiro Ferreiro Rocher',       cat:'especiais',    emoji:'🌰', preco:2.20, desc:'Chocolate em pó, confeito amendoim granulado, finalizado com uma pitanga de Nutella' },
+      { id:7,  nome:'Brigadeiro Ninho c/ Nutella',      cat:'especiais',    emoji:'💛', preco:2.20, desc:'Leite Ninho integral em pó na massa e como confeito, finalizado com uma pitanga de Nutella' },
+      { id:8,  nome:'Brigadeiro Maracujá',              cat:'especiais',    emoji:'🟡', preco:2.20, desc:'Pasta saborizante de maracujá caseira, confeito leite em pó, finalizado com geleia de maracujá caseira' },
+      { id:9,  nome:'Brigadeiro Romeu e Julieta',       cat:'especiais',    emoji:'❤️', preco:2.20, desc:'Leite Ninho integral, queijo parmesão, confeito no leite em pó, finalizado com um coração de goiabada cascão' },
+      { id:10, nome:'Brigadeiro Café',                  cat:'especiais',    emoji:'☕', preco:2.20, desc:'Leite condensado integral, creme de leite, chocolate em pó, café solúvel e confeito granulé Melken ao leite' },
+      { id:11, nome:'Brigadeiro Cereja',                cat:'especiais',    emoji:'🍒', preco:2.20, desc:'Leite Ninho integral, cereja marrasquino na massa, confeito leite em pó, finalizado com aplique de chocolate ao leite' },
+      { id:12, nome:'Brigadeiro Olho de Sogra',         cat:'especiais',    emoji:'🫐', preco:2.20, desc:'Leite Ninho integral, confeito com açúcar cristal e finalizado com uma ameixa seca' },
+    ];
+
+    let carrinho = [];
+    let pagamentoSelecionado = '';
+    let pedidos = JSON.parse(localStorage.getItem('doceliz_pedidos') || '[]');
+
+    // Adicionar pedidos demo se vazio
+    if(pedidos.length === 0) {
+      const agora = new Date();
+      const dd = (d) => d.toISOString().split('T')[0];
+      pedidos = [
+        { id:1001, cliente:'Ana Souza', endereco:'Rua das Flores, 123 – Jardins', pagamento:'PIX', total:45.50, status:'entregue', itens:'4x Brigadeiro, 2x Trufa', dataPedido: dd(new Date(agora-86400000*2)), dataEntrega:'2025-04-30 14:00', obs:'' },
+        { id:1002, cliente:'Carlos Mendes', endereco:'Av. Brasil, 456 – Centro', pagamento:'Cartão', total:120.00, status:'confirmado', itens:'1x Bolo de Aniversário', dataPedido: dd(new Date(agora-86400000)), dataEntrega:'2025-05-03 10:00', obs:'Escrever: Feliz 5 anos Lucas' },
+        { id:1003, cliente:'Patrícia Lima', endereco:'Rua do Sol, 789 – Setor Sul', pagamento:'Dinheiro', total:32.00, status:'novo', itens:'2x Bolo de Pote, 2x Cupcake', dataPedido: dd(agora), dataEntrega:'2025-05-04 16:00', obs:'' },
+        { id:1004, cliente:'Roberto Alves', endereco:'Qd 15 Lt 8 – Setor Norte', pagamento:'PIX', total:95.00, status:'entregue', itens:'1x Naked Cake', dataPedido: dd(new Date(agora-86400000*5)), dataEntrega:'2025-04-28 12:00', obs:'' },
+        { id:1005, cliente:'Juliana Ferreira', endereco:'Rua Ipiranga, 321 – Oeste', pagamento:'Débito', total:58.50, status:'entregue', itens:'8x Brigadeiro, 4x Beijinho', dataPedido: dd(new Date(agora-86400000*10)), dataEntrega:'2025-04-22 18:00', obs:'Caixinha para presente' },
+      ];
+      localStorage.setItem('doceliz_pedidos', JSON.stringify(pedidos));
+    }
+
+    // ===== NAVEGAÇÃO =====
+    function showPage(page, el) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      if(el) el.classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    // ===== CARDÁPIO =====
+    function renderizarCardapio(filtro='todos') {
+      const container = document.getElementById('produtos-container');
+      const cats = filtro === 'todos'
+        ? [...new Set(PRODUTOS.map(p=>p.cat))]
+        : [filtro];
+      
+      container.innerHTML = '';
+      cats.forEach(cat => {
+        const prods = PRODUTOS.filter(p => p.cat === cat);
+        if(!prods.length) return;
+        const nomes = {tradicionais:'🍫 Brigadeiros Tradicionais – R$ 1,70/un', especiais:'✨ Brigadeiros Especiais – R$ 2,20/un'};
+        container.innerHTML += `<h3 class="categoria-titulo">${nomes[cat]||cat}</h3>
+        <div class="produtos-grid">${prods.map(p => `
+          <div class="produto-card">
+            <div class="produto-img">${p.emoji}</div>
+            <div class="produto-info">
+              <div class="produto-nome">${p.nome}</div>
+              <div class="produto-desc">${p.desc}</div>
+              <div class="produto-footer">
+                <span class="produto-preco">R$ ${p.preco.toFixed(2).replace('.',',')}</span>
+                <button class="add-btn" onclick="adicionarAoCarrinho(${p.id})">+</button>
+              </div>
+            </div>
+          </div>`).join('')}
+        </div>`;
+      });
+    }
+
+    function filtrarCategoria(cat, btn) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderizarCardapio(cat);
+    }
+
+    function adicionarAoCarrinho(id) {
+      const prod = PRODUTOS.find(p => p.id === id);
+      const ex = carrinho.find(c => c.id === id);
+      if(ex) ex.qtd += 25;
+      else carrinho.push({...prod, qtd:25});
+      renderizarCarrinho();
+    }
+
+    function removerDoCarrinho(id) {
+      const ex = carrinho.find(c => c.id === id);
+      if(!ex) return;
+      if(ex.qtd > 25) ex.qtd -= 25;
+      else carrinho = carrinho.filter(c => c.id !== id);
+      renderizarCarrinho();
+    }
+
+    function renderizarCarrinho() {
+      const items = document.getElementById('carrinho-items');
+      const resumo = document.getElementById('carrinho-resumo');
+      
+      if(carrinho.length === 0) {
+        items.innerHTML = `<div class="carrinho-vazio"><div class="icon">🧺</div><p>Seu carrinho está vazio.<br>Adicione itens do cardápio!</p></div>`;
+        resumo.style.display = 'none';
+        return;
+      }
+      
+      items.innerHTML = carrinho.map(item => `
+        <div class="item-carrinho">
+          <span class="item-emoji">${item.emoji}</span>
+          <div class="item-info">
+            <div class="item-nome">${item.nome}</div>
+            <div class="item-preco">R$ ${(item.preco * item.qtd).toFixed(2).replace('.',',')}</div>
+          </div>
+          <div class="item-qtd">
+            <button class="qtd-btn" onclick="removerDoCarrinho(${item.id})" title="-25">−</button>
+            <span class="qtd-num">${item.qtd}</span>
+            <button class="qtd-btn" onclick="adicionarAoCarrinho(${item.id})" title="+25">+</button>
+          </div>
+        </div>`).join('');
+      
+      const sub = carrinho.reduce((s, i) => s + i.preco * i.qtd, 0);
+      document.getElementById('subtotal-val').textContent = `R$ ${sub.toFixed(2).replace('.',',')}`;
+      document.getElementById('total-val').textContent = `R$ ${sub.toFixed(2).replace('.',',')}`;
+      resumo.style.display = 'block';
+    }
+
+    function selecionarPagamento(el, val) {
+      document.querySelectorAll('.pag-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      pagamentoSelecionado = val;
+    }
+
+    function finalizarPedido() {
+      const nome = document.getElementById('cliente-nome').value.trim();
+      const end = document.getElementById('cliente-endereco').value.trim();
+      const data = document.getElementById('cliente-data').value;
+      const obs = document.getElementById('cliente-obs').value.trim();
+      
+      if(!nome || !end || !data || !pagamentoSelecionado) {
+        alert('Por favor, preencha todos os campos obrigatórios e selecione a forma de pagamento!');
+        return;
+      }
+      if(carrinho.length === 0) { alert('Adicione itens ao carrinho!'); return; }
+      
+      const sub = carrinho.reduce((s, i) => s + i.preco * i.qtd, 0);
+      const total = sub;
+      const itensTexto = carrinho.map(i => `${i.qtd}x ${i.nome} (R$${(i.preco*i.qtd).toFixed(2)})`).join(', ');
+      const dataFmt = new Date(data).toLocaleString('pt-BR');
+      
+      // Salvar pedido
+      const novoPedido = {
+        id: 1000 + pedidos.length + 1,
+        cliente: nome, endereco: end, pagamento: pagamentoSelecionado,
+        total: total, status: 'novo', itens: itensTexto,
+        dataPedido: new Date().toISOString().split('T')[0],
+        dataEntrega: dataFmt, obs: obs
+      };
+      pedidos.push(novoPedido);
+      localStorage.setItem('doceliz_pedidos', JSON.stringify(pedidos));
+      
+      // Mensagem WhatsApp
+      const msg = `🍬 *NOVO PEDIDO – Doceliz*\n\n👤 *Cliente:* ${nome}\n📍 *Endereço:* ${end}\n📅 *Entrega:* ${dataFmt}\n💳 *Pagamento:* ${pagamentoSelecionado}\n\n🛒 *Itens do pedido:*\n${carrinho.map(i=>`  • ${i.qtd}x ${i.nome} – R$${(i.preco*i.qtd).toFixed(2)}`).join('\n')}\n\n✅ *Total produtos:* R$${total.toFixed(2)}\n⚠️ Taxa de entrega a combinar${obs ? `\n\n📝 *Obs:* ${obs}` : ''}`;
+      
+      const wppNum = '5562999999999';
+      const url = `https://wa.me/${wppNum}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+      
+      // Limpar
+      carrinho = [];
+      pagamentoSelecionado = '';
+      ['cliente-nome','cliente-endereco','cliente-data','cliente-obs'].forEach(id => document.getElementById(id).value = '');
+      document.querySelectorAll('.pag-opt').forEach(b => b.classList.remove('selected'));
+      renderizarCarrinho();
+    }
+
+    // ===== ADMIN =====
+    let adminLogado = false;
+
+    function fazerLogin() {
+      const u = document.getElementById('login-user').value;
+      const p = document.getElementById('login-pass').value;
+      if(u === 'admin' && p === 'doceliz123') {
+        adminLogado = true;
+        document.getElementById('admin-login-section').style.display = 'none';
+        document.getElementById('admin-dashboard').style.display = 'block';
+        renderizarAdmin();
+      } else {
+        alert('Usuário ou senha incorretos!');
+      }
+    }
+
+    function fazerLogout() {
+      adminLogado = false;
+      document.getElementById('admin-login-section').style.display = 'flex';
+      document.getElementById('admin-dashboard').style.display = 'none';
+    }
+
+    function trocarAba(aba, btn) {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('aba-' + aba).classList.add('active');
+      if(aba === 'financeiro') renderizarFinanceiro();
+    }
+
+    function renderizarAdmin() {
+      const hoje = new Date().toISOString().split('T')[0];
+      const pedHoje = pedidos.filter(p => p.dataPedido === hoje).length;
+      const pendentes = pedidos.filter(p => p.status === 'novo').length;
+      const receita = pedidos.filter(p => p.status !== 'cancelado').reduce((s, p) => s + p.total, 0);
+      
+      document.getElementById('met-hoje').textContent = pedHoje;
+      document.getElementById('met-pendentes').textContent = pendentes;
+      document.getElementById('met-total').textContent = pedidos.length;
+      document.getElementById('met-receita').textContent = `R$ ${receita.toFixed(0)}`;
+      renderizarTabela();
+      renderizarFinanceiro();
+    }
+
+    function renderizarTabela() {
+      const di = document.getElementById('filtro-data-ini').value;
+      const df = document.getElementById('filtro-data-fim').value;
+      const st = document.getElementById('filtro-status').value;
+      
+      let lista = [...pedidos];
+      if(di) lista = lista.filter(p => p.dataPedido >= di);
+      if(df) lista = lista.filter(p => p.dataPedido <= df);
+      if(st) lista = lista.filter(p => p.status === st);
+      lista.sort((a,b) => b.id - a.id);
+      
+      const statusClass = {novo:'status-novo', confirmado:'status-confirmado', entregue:'status-entregue', cancelado:'status-cancelado'};
+      const statusLabel = {novo:'Novo', confirmado:'Confirmado', entregue:'Entregue', cancelado:'Cancelado'};
+      
+      document.getElementById('tabela-body').innerHTML = lista.length === 0
+        ? '<tr><td colspan="7" style="text-align:center; color:var(--texto-muted); padding:2rem;">Nenhum pedido encontrado</td></tr>'
+        : lista.map(p => `<tr>
+          <td><strong>#${p.id}</strong></td>
+          <td>${p.cliente}</td>
+          <td style="font-size:0.82rem;">${p.dataEntrega}</td>
+          <td>${p.pagamento}</td>
+          <td><strong>R$ ${p.total.toFixed(2).replace('.',',')}</strong></td>
+          <td><span class="status-badge ${statusClass[p.status]}">${statusLabel[p.status]}</span></td>
+          <td><button class="btn-ver-pedido" onclick="verPedido(${p.id})">Ver</button></td>
+        </tr>`).join('');
+    }
+
+    function renderizarFinanceiro() {
+      const filtroMes = document.getElementById('fin-filtro-mes').value;
+      const ano = 2025;
+      const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+      
+      const receitaMes = pedidos.filter(p => {
+        const d = new Date(p.dataPedido);
+        return d.getFullYear() === ano && p.status !== 'cancelado' &&
+          (filtroMes === '' || d.getMonth() === parseInt(filtroMes));
+      }).reduce((s, p) => s + p.total, 0);
+      
+      const entregues = pedidos.filter(p => p.status === 'entregue').length;
+      const cancelados = pedidos.filter(p => p.status === 'cancelado').length;
+      const validos = pedidos.filter(p => p.status !== 'cancelado');
+      const ticket = validos.length ? validos.reduce((s,p)=>s+p.total,0)/validos.length : 0;
+      
+      document.getElementById('fin-mes').textContent = `R$ ${receitaMes.toFixed(0)}`;
+      document.getElementById('fin-ticket').textContent = `R$ ${ticket.toFixed(0)}`;
+      document.getElementById('fin-entregues').textContent = entregues;
+      document.getElementById('fin-cancelamentos').textContent = cancelados;
+      
+      // Gráfico de barras
+      const dadosMeses = meses.map((m, idx) => {
+        const val = pedidos.filter(p => {
+          const d = new Date(p.dataPedido);
+          return d.getFullYear() === ano && d.getMonth() === idx && p.status !== 'cancelado';
+        }).reduce((s,p) => s+p.total, 0);
+        return { mes:m, val };
+      });
+      const maxVal = Math.max(...dadosMeses.map(d=>d.val), 1);
+      
+      document.getElementById('grafico-barras').innerHTML = dadosMeses.map(d => `
+        <div class="barra-grupo">
+          <div class="barra-val">R$${d.val > 0 ? d.val.toFixed(0) : ''}</div>
+          <div class="barra" style="height:${Math.max(d.val/maxVal*140, d.val>0?8:2)}px;" title="${d.mes}: R$${d.val.toFixed(2)}"></div>
+          <div class="barra-mes">${d.mes}</div>
+        </div>`).join('');
+      
+      // Tabela financeira
+      let lista = [...pedidos].filter(p => p.status !== 'cancelado');
+      if(filtroMes !== '') lista = lista.filter(p => new Date(p.dataPedido).getMonth() === parseInt(filtroMes));
+      lista.sort((a,b) => b.id - a.id);
+      
+      document.getElementById('fin-tabela-body').innerHTML = lista.length === 0
+        ? '<tr><td colspan="6" style="text-align:center; color:var(--texto-muted); padding:2rem;">Nenhum registro</td></tr>'
+        : lista.map(p => `<tr>
+          <td><strong>#${p.id}</strong></td>
+          <td>${p.cliente}</td>
+          <td style="font-size:0.8rem; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.itens}</td>
+          <td>${p.dataPedido}</td>
+          <td>${p.pagamento}</td>
+          <td><strong style="color:var(--caramelo)">R$ ${p.total.toFixed(2).replace('.',',')}</strong></td>
+        </tr>`).join('');
+    }
+
+    function verPedido(id) {
+      const p = pedidos.find(x => x.id === id);
+      if(!p) return;
+      const statusClass = {novo:'status-novo', confirmado:'status-confirmado', entregue:'status-entregue', cancelado:'status-cancelado'};
+      const statusLabel = {novo:'Novo', confirmado:'Confirmado', entregue:'Entregue', cancelado:'Cancelado'};
+      document.getElementById('modal-conteudo').innerHTML = `
+        <div class="modal-row"><span class="modal-row-label">Pedido</span><span class="modal-row-val"><strong>#${p.id}</strong></span></div>
+        <div class="modal-row"><span class="modal-row-label">Cliente</span><span class="modal-row-val">${p.cliente}</span></div>
+        <div class="modal-row"><span class="modal-row-label">Endereço</span><span class="modal-row-val">${p.endereco}</span></div>
+        <div class="modal-row"><span class="modal-row-label">Data de entrega</span><span class="modal-row-val">${p.dataEntrega}</span></div>
+        <div class="modal-row"><span class="modal-row-label">Pagamento</span><span class="modal-row-val">${p.pagamento}</span></div>
+        <div class="modal-row"><span class="modal-row-label">Itens</span><span class="modal-row-val">${p.itens}</span></div>
+        ${p.obs ? `<div class="modal-row"><span class="modal-row-label">Observações</span><span class="modal-row-val">${p.obs}</span></div>` : ''}
+        <div class="modal-row"><span class="modal-row-label">Total</span><span class="modal-row-val" style="color:var(--caramelo);font-size:1.1rem;"><strong>R$ ${p.total.toFixed(2).replace('.',',')}</strong></span></div>
+        <div class="modal-row"><span class="modal-row-label">Status</span><span class="modal-row-val"><span class="status-badge ${statusClass[p.status]}">${statusLabel[p.status]}</span></span></div>
+      `;
+      const acoes = document.getElementById('modal-acoes');
+      acoes.innerHTML = '';
+      const statusOpts = ['novo','confirmado','entregue','cancelado'].filter(s => s !== p.status);
+      statusOpts.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'filtro-btn';
+        const labels = {novo:'Marcar como Novo', confirmado:'✅ Confirmar', entregue:'🚀 Marcar Entregue', cancelado:'❌ Cancelar'};
+        btn.textContent = labels[s];
+        btn.onclick = () => { p.status = s; localStorage.setItem('doceliz_pedidos', JSON.stringify(pedidos)); fecharModal(); renderizarAdmin(); };
+        acoes.appendChild(btn);
+      });
+      document.getElementById('modal-pedido').classList.add('open');
+    }
+
+    function fecharModal() {
+      document.getElementById('modal-pedido').classList.remove('open');
+    }
+
+    document.getElementById('modal-pedido').addEventListener('click', e => {
+      if(e.target === document.getElementById('modal-pedido')) fecharModal();
+    });
+
+    // ===== INIT =====
+    renderizarCardapio();
+    </script>
+  </body>
+</html>
